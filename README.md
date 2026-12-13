@@ -7,6 +7,7 @@ A modular, bash-driven trading bot with LLM analysis, news scanning, and voice o
 2. **Clone and Build LLM**: Run `setup_llm.sh` to get Qwen 2.5 0.5B via `llama.cpp`.
 3. **Virtual Env**: `python3 -m venv myenv && source myenv/bin/activate`
 4. **Python Deps**: `pip3 install alpha_vantage yfinance pandas numpy`
+5. **API keys**: put them in a `.env` file next to the scripts (it is in `.gitignore`), for example `ALPHA_VANTAGE_API_KEY=...` and `GROQ_API_KEY=...`. Never commit a key.
 
 ## Run
 - **LLM Analysis**: `./run_llm.sh` - Analyzes market prompts with Qwen 2.5 0.5B.

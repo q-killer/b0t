@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 # Smart money screener: options, futures, expirations, and obscure signals
 
+import os
 import requests
 from bs4 import BeautifulSoup
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 
-# Alpha Vantage API key (Isaac's)
-ALPHA_KEY = "J98G60L2CTH4X84K"
+try:  # python-dotenv is in requirements.txt; reads ALPHA_VANTAGE_API_KEY from .env
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+# Alpha Vantage API key, from the environment or the .env file (never commit the key itself)
+ALPHA_KEY = os.environ.get("ALPHA_VANTAGE_API_KEY", "")
 ALPHA_BASE = "https://www.alphavantage.co/query"
 
 # Finviz URL (replace with API if you get a key)

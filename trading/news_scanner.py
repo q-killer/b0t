@@ -1,9 +1,15 @@
+import os
 import requests
 import json
 from datetime import datetime
 
-# Alpha Vantage API key - Isaac's key
-API_KEY = "J98G60L2CTH4X84K"
+try:  # python-dotenv is in requirements.txt; reads ALPHA_VANTAGE_API_KEY from .env
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+# Alpha Vantage API key, from the environment or the .env file (never commit the key itself)
+API_KEY = os.environ.get("ALPHA_VANTAGE_API_KEY", "")
 BASE_URL = "https://www.alphavantage.co/query"
 
 def fetch_news(tickers=["TSLA", "AAPL"], limit=10):

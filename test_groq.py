@@ -144,20 +144,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-import pyttsx3
-
-# Display colorful welcome with ASCII art
-print('\033[1;34m  ____        _        \033[0m')
-print('\033[1;34m / ___| _ __ | |_ _   _ \033[0m')
-print('\033[1;34m \___ \| '_ \| __| | | |\033[0m')
-print('\033[1;34m  ___) | | | | |_| |_| |\033[0m')
-print('\033[1;34m |____/|_| |_|___|\__, |\033[0m')
-print('\033[1;34m                  |___/ \033[0m')
-print('\033[1;32mYo, what’s next? Pick an option (1-3):\033[0m')
-print('1. Ask a question')
-print('2. Check stock data')
-print('3. Exit')
-
-# Placeholder for main logic
-engine = pyttsx3.init()
-engine.runAndWait()
