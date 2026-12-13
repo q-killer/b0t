@@ -38,7 +38,7 @@ def read_screen(_=None):
 screen_tool = Tool(name="read_screen", func=read_screen, description="Read screen text")
 tools = [search_tool, calc_tool, screen_tool]
 llm = OllamaLLM(model="qwen2.5:7b", base_url="http://localhost:11434", timeout=120)
-memory = ConversationBufferMemory(return_messages=True, input_key="input")
+memory = ConversationBufferMemory(memory_key="chat_history", input_key="input")  # the conversational agent's prompt reads chat_history
 agent = initialize_agent(tools=tools, llm=llm, agent=AgentType.CONVERSATIONAL_REACT_DESCRIPTION, verbose=True, memory=memory)
 recognizer = sr.Recognizer()
 recognizer.energy_threshold = 300  # Tuned for gain-adjusted mic

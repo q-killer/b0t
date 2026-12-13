@@ -8,3 +8,12 @@ requests
 pillow
 pytesseract
 alpha_vantage
+# bot.py (initialize_agent and langchain.memory were removed in LangChain 1.0, so stay on 0.3)
+langchain>=0.3,<1.0
+langchain-community>=0.3,<1.0
+langchain-ollama<1.0
+duckduckgo-search
+numexpr
+rich
+mss
+SpeechRecognition
